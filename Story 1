@@ -1,0 +1,32 @@
+Story 1:
+This story aims to enable mapping between (Parent) MSA TPA and (Child) Sub-agreement TPA on engagement record, that would allow BO to link these two as well serving as technical system trigger for copying the answers from Parent Questionnaires.
+Roles and Visibility to be described.
+Currently based on selection of attribute 'Related to MSA ' as Yes , we see the attribute of 'MSA" where we can select - Contract number with CW XXX number or with some keywords of Contract name or CNTR number 
+Additionaly we need to verify the associated TPA of this MSA (Business Rule will required for that evrification )
+If MSA is already populated then below that we need new field attribute - 
+MSA equals Engagement scope ?  = Yes / No 
+Data Type - Yes / No attribute with no default value 
+If the above attribute is selected as Yes and user completes all the other values and 'Save ' or 'Submit'  the enagegment  record.
+System with use of a new Business Rule  will verify that if the current engagment selected value in  'MSA' attribute is having any Engagememt associated with it or not . 
+If  Engagement exists
+It will shows up the message at the top -
+*****Below message is yet to be confirmed with AZ Group team 
+"Assessments will use MSA data. Validate inherited data"
+if No engagment exists  
+"Insufficient MSA data. Assessments will not be pre-populated "
+
+
+Once user clicks on 'Start Risk Relevance'  button system locks  ( make these fields Read Only ) Related to MSA , MSA, MSA equals Engagement scope ?   and no user ( BO , OE TPRM Function ) will be allowed to change this until all assessments internal & external assessments are closed in the system and TPRM Id is generated.
+
+
+----------------------------------------------------- DEV Notes ----------------------------------------------------------------------------------------
+1. We had a discussion on the selection condition of source assessment for copy responses. 
+
+A new engagement should have an MSA selected and field "MSA equals Engagement scope ?" should be Yes. 
+System will get the Contract Number of the selected MSA. 
+Check for an already existing Third-party Engagement with the Contract Number. 
+Note: One contract number will be used for only one engagement. 
+
+That engagement is considered the source engagement, within that whatever completed assessments (SAE1 and SAE2) will be considered as the source for copy responses of the new Engagement's SAE1 and SAE2 assessment. 
+
+
