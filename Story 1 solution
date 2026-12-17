@@ -1,0 +1,14 @@
+Story 1: solution
+
+Table: sn_vdr_risk_asmt_vendor_engagement
+
+New field created:
+MSA equals Engagement scope ?  = Yes / No
+create new UI policy: 
+AZ "MSA equals Engagement scope ?"
+Created New BR: 
+Az TPRM Verify Associated TPA for a MSA
+Created ACL:
+1. sn_vdr_risk_asmt_vendor_engagement.u_related_to_msa
+2. sn_vdr_risk_asmt_vendor_engagement.u_msa
+3. sn_vdr_risk_asmt_vendor_engagement.u_msa_equals_engagement
